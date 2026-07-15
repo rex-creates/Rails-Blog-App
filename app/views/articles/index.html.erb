@@ -1,11 +1,22 @@
-<h1>Articles</h1>
 
-<ul>
-    <% @articles.each do |article| %>
-        <li>
-            <%= link_to article.title, article %>
-        </li>
-    <% end %>
-</ul>
+<div class= "mx-auto max-w-3xl px-7 py-10">
+    <div class= "mb-8 text-center">
+        <h1 class="text-3xl text-blue-500">
+            Articles
+        </h1>
+    </div>
 
-<%= link_to "New Article", new_article_path %>
+    <ul class= "space-y-3">
+        <% @articles.each do |article| %>
+            <li class= "rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <%= link_to article.title,
+                    article,
+                    class: "font-medium text-gray-900 hover:text-blue-600" %>
+            </li>
+        <% end %>
+    </ul>
+
+    <%= link_to "New Article",
+        new_article_path,
+        class: "mt-8 block text-lg font-medium text-gray-900 hover:text-blue-600" %>
+</div>
