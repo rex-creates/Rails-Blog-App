@@ -1,17 +1,40 @@
-<h1><%= @article.title %></h1>
+<div class= "mx-auto max-w-4xl px-7 pt-10 text-gray-900">
+    <h1 class="mb-8 text-xl text-center font-bold">
+        <%= @article.title %>
+    </h1>
 
-<p><%= @article.body %></p>
+    <p class= "text-lg">
+        <%= @article.body %>
+    </p>
 
-<ul>
-    <li> <%= link_to "Edit", edit_article_path(@article) %> </li>
-    <li> <%= link_to "Delete", article_path(@article), data: {
-        turbo_method: :delete,
-        turbo_confirm: "Are you sure?"
-    } %></li>
-</ul>
+    <div class= "max-w-xs flex content-center">
+        <ul class= "space-y-5">
 
-<h2> Comments </h2>
-<%= render @article.comments %>
+            <li class= "rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <%= link_to "Edit", edit_article_path(@article),
+                    class: "font-medium text-gray-900 hover:text-blue-600" %> 
+            </li>
 
-<h2> Add a Comment </h2>
-<%= render "comments/form" %>
+            <li class= "rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                    <%= link_to "Delete", article_path(@article),  
+                        class: "font-medium text-gray-900 hover:text-blue-600",
+                        data: {
+                            turbo_method: :delete,
+                            turbo_confirm: "Are you sure?"
+                        } 
+                    %>
+            </li>
+        </ul>
+    </div>
+    
+    <h2 class= "mt-10 text-center text-lg font-bold"> 
+        Comments 
+    </h2>
+    <%= render @article.comments %>
+
+    <h2 class= "mt-10 text-lg font-bold"> 
+        Add a Comment 
+    </h2>
+    <%= render "comments/form" %>
+
+</div>
